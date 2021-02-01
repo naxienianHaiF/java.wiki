@@ -9,7 +9,7 @@ Welcome to the java wiki!
 * [JVM学习](https://github.com/naxienianHaiF/java/wiki/JVM)
 </details>
 
-###一.Java基础学习
-###二.数据结构
-###三.设计模式
-###四.并发编程
+### 一.[Java基础学习]()
+### 二.数据结构
+### 三.设计模式
+### 四.并发编程
