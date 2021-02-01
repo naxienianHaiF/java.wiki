@@ -7,6 +7,7 @@ Welcome to the java wiki!
 * [设计模式]()
 * [并发编程]()
 * [JVM学习](https://github.com/naxienianHaiF/java/wiki/JVM)
+* [wiki、md学习]()
 </details>
 
 ### 一.[Java基础学习]()
