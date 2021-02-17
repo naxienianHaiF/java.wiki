@@ -10,7 +10,7 @@ Welcome to the java wiki!
 * [wiki、md学习]()
 </details>
 
-### 一.[Java基础学习]()
+### 一.[Java基础学习](Java基础学习)
 ### 二.数据结构
 ### 三.设计模式
 ### 四.并发编程
