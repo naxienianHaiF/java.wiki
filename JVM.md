@@ -29,8 +29,7 @@
 阶段。<br />
 * 此阶段分配内存的仅包括类变量，而不包括实例变量，实例变量将会在对象实例化时随着对象一起分配在
   堆中。
-  
-* 如果类字段为常量，会在准备阶段变量值就会被初始化为属性所指定的初始值。
+* 如果类字段为常量，会在准备阶段变量值就会被初始化为属性所指定的初始值。</br>
   `public staitc final int value = 123;`
   </br>编译时Javac将会为value生成ConstantValue属性，在准备阶段虚拟机就会根据ConstantValue的
   设置将value赋值为123
@@ -56,3 +55,9 @@
 > <clinit>()方法是由编译器自动收集类中的所有**类变量**的赋值动作和静态语句块 （static{}块）
 > 中的语句合并产生的。编译器收集的顺序是由语句在源文件中出现的顺序巨鼎的，静态语句块只能访问到定
 > 义在静态语句块之前的变量，定义在它之后的变量，在前面的静态语句块可以赋值，但不能访问。
+> 触发初始化有如下情况：
+> 1. 
+> 2.
+
+实例代码[JVMInit](https://github.com/naxienianHaiF/java/blob/master/foundation/src/main/java/com/wjh/java/foundation/jvm/classloader/JVMInit.java)
+、[ClassLoadingInit ](https://github.com/naxienianHaiF/java/blob/master/foundation/src/main/java/com/wjh/java/foundation/jvm/classloader/ClassLoadingInit.java)
