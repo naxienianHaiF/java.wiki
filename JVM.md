@@ -52,12 +52,22 @@
 ### 初始化
 准备阶段时，变量已经赋过一次系统要求的初始零值，而在初始化阶段，则会根据程序员通过程序编码
 制定的主观计划去初始化**类变量**和其它资源。
-> <clinit>()方法是由编译器自动收集类中的所有**类变量**的赋值动作和静态语句块 （static{}块）
+> &lt;clinit&gt;()方法是由编译器自动收集类中的所有**类变量**的赋值动作和静态语句块 （static{}块）
 > 中的语句合并产生的。编译器收集的顺序是由语句在源文件中出现的顺序巨鼎的，静态语句块只能访问到定
 > 义在静态语句块之前的变量，定义在它之后的变量，在前面的静态语句块可以赋值，但不能访问。
-> 触发初始化有如下情况：
-> 1. 
-> 2.
+> 对于初始化阶段，有且只有六中情况必须立即对类进行“初始化”：
+> 1. 遇到new、getstatic、putstatic或invokestatic这四条字节码指令时，如果类型没有进行初始化，则
+> 需要先触发其初始化阶段。能够生成这四条指令的典型Java代码场景有：
+> * 使用new关键字实例化对象的时候。
+> * 读取或设置一个类型的**静态字段**（被final修饰、已在编译期把结果放入常量池的静态字段除外）的时候。
+> * 调用一个类型的静态方法的时候。
+> 2. 使用java.lang.reflect包的方法对类型进行反射调用的时候，如果类型没有进行初始化，则需要先触发其初始化。
+> 3. 当初始化类的时候，如果发现其父类还没有进行初始化，则需要先触发其父类的初始化
+> 4. 当虚拟机启动时，用户需要指定一个要执行的主类（包含main()方法的那个类），虚拟机会先初始化这个主类。
+> 5. 当使用JDK 7时新加入的动态语言支持时，如果一个java.lang.invoke.MethodHandle实例最后的解析结果为
+> REF_getstataic、REF_putstatic、REF_invokestatic、REF_newInvokeSpecial四种类型的方法句柄，并且
+> 这个方法句柄对应的类没有进行过初始化，则需要先触发其初始化。
+> 6. 当一个接口中定义了JDK 8新加入的默认方法时，如果有这个接口的实现类发生了初始化，那该接口要在其之前被初始化。
 
 实例代码[JVMInit](https://github.com/naxienianHaiF/java/blob/master/foundation/src/main/java/com/wjh/java/foundation/jvm/classloader/JVMInit.java)
 、[ClassLoadingInit ](https://github.com/naxienianHaiF/java/blob/master/foundation/src/main/java/com/wjh/java/foundation/jvm/classloader/ClassLoadingInit.java)
